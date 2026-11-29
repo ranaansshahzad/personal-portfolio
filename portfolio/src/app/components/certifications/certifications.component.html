@@ -1,0 +1,84 @@
+<section id="certifications" class="certs-section">
+  <div class="container">
+    <div class="section-title-container">
+      <span class="section-eyebrow">Licenses &amp; Certifications</span>
+      <h2 class="section-title">Certifications</h2>
+      <p class="section-subtitle">Microsoft Applied Skills, Power Platform credentials and security training, kept current with the platform.</p>
+    </div>
+
+    <!-- Segmented filter -->
+    <div class="cert-filters" role="tablist" aria-label="Filter certifications">
+      @for (f of filters; track f.id) {
+        <button
+          type="button"
+          role="tab"
+          class="cert-filter"
+          [class.active]="activeFilter() === f.id"
+          [attr.aria-selected]="activeFilter() === f.id"
+          (click)="setFilter(f.id)"
+        >
+          {{ f.label }}
+          <span class="cert-filter-count">{{ countFor(f.id) }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="certs-grid" [class.filtered]="hasFiltered()">
+      @for (cert of visibleCerts(); track cert.title) {
+        <article class="glass-card cert-card">
+          <div class="cert-logo" [attr.aria-label]="cert.issuer + ' logo'" role="img">
+            @switch (cert.logo) {
+              @case ('microsoft') {
+                <svg viewBox="0 0 23 23" aria-hidden="true">
+                  <rect x="1" y="1" width="10" height="10" fill="#f25022"></rect>
+                  <rect x="12" y="1" width="10" height="10" fill="#7fba00"></rect>
+                  <rect x="1" y="12" width="10" height="10" fill="#00a4ef"></rect>
+                  <rect x="12" y="12" width="10" height="10" fill="#ffb900"></rect>
+                </svg>
+              }
+              @case ('google') {
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"></path>
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"></path>
+                  <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"></path>
+                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"></path>
+                </svg>
+              }
+              @case ('mindluster') {
+                <img src="certs/mindluster.png" alt="" loading="lazy" width="30" height="30">
+              }
+              @case ('visionet') {
+                <img src="certs/visionet.png" alt="" loading="lazy" width="30" height="30">
+              }
+            }
+          </div>
+
+          <div class="cert-body">
+            @if (cert.group === 'applied') {
+              <span class="cert-tag">Microsoft Applied Skills</span>
+            }
+            <h3 class="cert-name">{{ cert.title }}</h3>
+            <span class="cert-issuer">{{ cert.issuer }}</span>
+            <div class="cert-meta">
+              <span class="cert-issued">Issued {{ cert.issued }}</span>
+              @if (cert.credentialId) {
+                <span class="cert-id">ID {{ cert.credentialId }}</span>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="certs-cta">
+      <a [href]="linkedInCertsUrl" target="_blank" rel="noopener" class="btn btn-secondary">
+        Verify on LinkedIn
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <line x1="10" y1="14" x2="21" y2="3"></line>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

@@ -2,9 +2,9 @@
   <div class="container">
     <!-- Section Header -->
     <div class="section-title-container">
-      <span class="section-eyebrow">Credentials</span>
-      <h2 class="section-title">Education & Credentials</h2>
-      <p class="section-subtitle">Academic foundations, Microsoft certifications and training, leadership, and cloud ecosystem research publications.</p>
+      <span class="section-eyebrow">Education</span>
+      <h2 class="section-title">Education & Research</h2>
+      <p class="section-subtitle">Academic foundations in computer science, published research on Microsoft 365 cloud security, and continued learning.</p>
     </div>
 
     <!-- Main Grid -->
@@ -34,7 +34,10 @@
             </div>
           }
         </div>
+      </div>
 
+      <!-- Right Column: Research & Additional Learning -->
+      <div class="edu-col">
         <!-- Publications Subsection -->
         <div>
           <h3 class="sub-title">
@@ -63,50 +66,17 @@
             <p class="pub-desc">{{ publication.description }}</p>
           </div>
         </div>
-      </div>
-
-      <!-- Right Column: Certifications -->
-      <div class="edu-col">
-        <div>
-          <h3 class="sub-title">
-            <svg viewBox="0 0 24 24">
-              <circle cx="12" cy="8" r="7"></circle>
-              <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
-            </svg>
-            Certifications
-          </h3>
-
-          <div class="certs-list">
-            @for (cert of certifications; track cert.title) {
-              <div class="glass-card cert-item">
-                <div class="cert-icon-box">
-                  <svg viewBox="0 0 24 24">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                </div>
-                <div class="cert-info">
-                  <h4 class="cert-title">{{ cert.title }}</h4>
-                  <span class="cert-issuer">{{ cert.issuer }}</span>
-                </div>
-                @if (cert.date) {
-                  <span class="cert-date">{{ cert.date }}</span>
-                }
-              </div>
-            }
-          </div>
-        </div>
-
-        <!-- Leadership & Additional Learning Subsection -->
+        <!-- Additional Learning Subsection -->
         <div>
           <h3 class="sub-title">
             <svg viewBox="0 0 24 24">
               <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
             </svg>
-            Learning & Leadership
+            Additional Learning
           </h3>
 
           <div class="certs-list">
-            @for (item of leadership; track item.title) {
+            @for (item of additionalLearning; track item.title) {
               <div class="glass-card cert-item">
                 <div class="cert-icon-box">
                   <svg viewBox="0 0 24 24">
@@ -117,6 +87,9 @@
                   <h4 class="cert-title">{{ item.title }}</h4>
                   <span class="cert-issuer">{{ item.issuer }}</span>
                 </div>
+                @if (item.date) {
+                  <span class="cert-date">{{ item.date }}</span>
+                }
               </div>
             }
           </div>

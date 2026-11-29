@@ -2,13 +2,8 @@
   <div class="container header-container">
     <!-- Brand Logo -->
     <div class="logo-container" (click)="scrollToSection('hero', $event)">
-      <div class="ms-logo">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-      <span class="logo-text">Ans Shahzad</span>
+      <img class="logo-avatar" src="profile.png" alt="Rana Ans Shahzad" width="34" height="34">
+      <span class="logo-text">Rana Ans Shahzad</span>
     </div>
 
     <!-- Desktop Navigation Links -->
@@ -27,6 +22,49 @@
 
     <!-- Header Actions -->
     <div class="nav-actions">
+      <!-- Glass Transparency Control -->
+      <div class="glass-control">
+        <button
+          class="theme-toggle-btn"
+          [class.active]="isGlassPanelOpen()"
+          (click)="toggleGlassPanel()"
+          aria-label="Adjust glass transparency"
+          [attr.aria-expanded]="isGlassPanelOpen()"
+          aria-controls="glass-panel"
+        >
+          <!-- Droplet icon -->
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2.7s-6.5 7.1-6.5 11.6a6.5 6.5 0 0 0 13 0C18.5 9.8 12 2.7 12 2.7z"></path>
+            <path d="M9 15a3 3 0 0 0 3 3"></path>
+          </svg>
+        </button>
+
+        @if (isGlassPanelOpen()) {
+          <div id="glass-panel" class="glass-panel" role="group" aria-label="Glass transparency">
+            <div class="glass-panel-head">
+              <label for="glass-range">Transparency</label>
+              <span class="glass-value">{{ themeService.transparency() }}%</span>
+            </div>
+            <input
+              id="glass-range"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              class="glass-range"
+              [value]="themeService.transparency()"
+              [style.--fill]="themeService.transparency() + '%'"
+              (input)="onTransparencyInput($event)"
+            >
+            <div class="glass-panel-foot">
+              <span>Frosted</span>
+              <button type="button" class="glass-reset" (click)="themeService.resetTransparency()">Reset</button>
+              <span>Clear</span>
+            </div>
+          </div>
+        }
+      </div>
+
       <!-- Dark/Light Theme Toggle -->
       <button 
         class="theme-toggle-btn" 

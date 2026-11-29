@@ -65,7 +65,7 @@ export class AboutComponent implements AfterViewInit {
     gsap.to(statsObj, {
       exp: 5,
       proj: 16,
-      certs: 7,
+      certs: 14,
       clients: 6,
       duration: 2.2,
       ease: 'power2.out',

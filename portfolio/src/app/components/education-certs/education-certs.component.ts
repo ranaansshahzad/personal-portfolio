@@ -60,53 +60,16 @@ export class EducationCertsComponent implements AfterViewInit {
     }
   ];
 
-  certifications: Certification[] = [
-    {
-      title: 'PL-900: Microsoft Power Platform Fundamentals',
-      issuer: 'Microsoft',
-      date: ''
-    },
-    {
-      title: 'Use Best Practices to Secure and Govern Microsoft Power Platform Environments',
-      issuer: 'Microsoft Learn',
-      date: 'Jul 2026'
-    },
+  // Training not listed under LinkedIn licenses (those live in the Certifications section)
+  additionalLearning: Certification[] = [
     {
       title: 'Microsoft Learn AI Skills Challenge',
       issuer: 'Microsoft',
       date: 'Aug 2023'
     },
     {
-      title: 'Microsoft Learn Learning Paths: PCF Components, Dataverse Integration, Power Automate, Model-Driven & Canvas Apps',
-      issuer: 'Microsoft Learn',
-      date: 'Jun 2023'
-    },
-    {
-      title: 'Information Security Fundamentals (Modules 1-3)',
-      issuer: 'Visionet Systems',
-      date: ''
-    },
-    {
       title: 'Artificial Intelligence & Law',
       issuer: 'Lund University',
-      date: ''
-    },
-    {
-      title: 'Agile Management',
-      issuer: 'MindLuster',
-      date: ''
-    }
-  ];
-
-  leadership: Certification[] = [
-    {
-      title: 'Level 3 Leadership: A Path Towards Transcendence',
-      issuer: 'Microsoft Learn Student Ambassadors (MLSA), UET Lahore',
-      date: ''
-    },
-    {
-      title: 'Git and GitHub Fundamentals (Workshop)',
-      issuer: 'Microsoft Learn Student Ambassadors',
       date: ''
     }
   ];

@@ -8,6 +8,7 @@ import { ProjectsComponent } from './components/projects/projects.component';
 import { ContactComponent } from './components/contact/contact.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { EducationCertsComponent } from './components/education-certs/education-certs.component';
+import { CertificationsComponent } from './components/certifications/certifications.component';
 
 @Component({
   selector: 'app-root',
@@ -19,6 +20,7 @@ import { EducationCertsComponent } from './components/education-certs/education-
     SkillsComponent,
     TimelineComponent,
     EducationCertsComponent,
+    CertificationsComponent,
     ProjectsComponent,
     ContactComponent,
     FooterComponent

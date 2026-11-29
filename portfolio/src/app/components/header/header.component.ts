@@ -1,4 +1,4 @@
-import { Component, inject, signal, HostListener } from '@angular/core';
+import { Component, inject, signal, HostListener, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ThemeService } from '../../services/theme.service';
 
@@ -21,12 +21,38 @@ export class HeaderComponent {
   // Active navigation section
   activeSection = signal<string>('hero');
 
+  // Glass transparency popover
+  isGlassPanelOpen = signal<boolean>(false);
+  private hostEl = inject(ElementRef);
+
+  toggleGlassPanel() {
+    this.isGlassPanelOpen.update(v => !v);
+  }
+
+  onTransparencyInput(event: Event) {
+    this.themeService.setTransparency(Number((event.target as HTMLInputElement).value));
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent) {
+    const control = (this.hostEl.nativeElement as HTMLElement).querySelector('.glass-control');
+    if (this.isGlassPanelOpen() && control && !control.contains(event.target as Node)) {
+      this.isGlassPanelOpen.set(false);
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    this.isGlassPanelOpen.set(false);
+  }
+
   navItems = [
     { id: 'hero', label: 'Home' },
     { id: 'about', label: 'About' },
     { id: 'skills', label: 'Skills' },
     { id: 'experience', label: 'Experience' },
     { id: 'education', label: 'Education' },
+    { id: 'certifications', label: 'Certifications' },
     { id: 'projects', label: 'Projects' },
     { id: 'contact', label: 'Contact' }
   ];
