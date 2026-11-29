@@ -2,7 +2,7 @@
   <div class="container">
     <!-- Section Header -->
     <div class="section-title-container">
-      <span class="text-gradient-primary" style="font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.5rem; display: block;">Journey</span>
+      <span class="section-eyebrow">Journey</span>
       <h2 class="section-title">Professional Experience</h2>
       <p class="section-subtitle">A timeline of my professional career, focusing on business process optimization and consultant roles.</p>
     </div>
@@ -26,11 +26,13 @@
                   <span class="company-name">{{ exp.company }}</span>
                   <span class="period-badge">{{ exp.period }}</span>
                 </div>
+                <div class="location-info">{{ exp.location }}</div>
                 <ul class="duty-list">
                   @for (desc of exp.description; track desc) {
                     <li>{{ desc }}</li>
                   }
                 </ul>
+                <div class="key-achievement"><strong>Key Achievement:</strong> {{ exp.achievement }}</div>
                 <div class="card-tags">
                   @for (tag of exp.tags; track tag) {
                     <span class="tag-pill">{{ tag }}</span>
@@ -59,11 +61,13 @@
                   <span class="company-name">{{ exp.company }}</span>
                   <span class="period-badge">{{ exp.period }}</span>
                 </div>
+                <div class="location-info">{{ exp.location }}</div>
                 <ul class="duty-list">
                   @for (desc of exp.description; track desc) {
                     <li>{{ desc }}</li>
                   }
                 </ul>
+                <div class="key-achievement"><strong>Key Achievement:</strong> {{ exp.achievement }}</div>
                 <div class="card-tags">
                   @for (tag of exp.tags; track tag) {
                     <span class="tag-pill">{{ tag }}</span>

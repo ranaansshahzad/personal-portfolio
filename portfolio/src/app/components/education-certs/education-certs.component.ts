@@ -35,47 +35,87 @@ interface Publication {
 export class EducationCertsComponent implements AfterViewInit {
   educationList: Education[] = [
     {
-      degree: "Master's of Science - MSc in Computer Science",
-      institution: 'University of Engineering and Technology (UET)',
+      degree: 'Master of Science (MSCS) in Computer Science',
+      institution: 'University of Engineering & Technology (UET)',
       period: '2023 – 2025',
-      location: 'Lahore, Punjab, Pakistan'
+      location: 'Lahore, Pakistan'
     },
     {
-      degree: 'Bachelor of Science - BSCS in Computer Science',
+      degree: 'Bachelor of Science (BSCS) in Computer Science',
       institution: 'Superior University',
       period: '2018 – 2022',
-      location: 'Lahore, Punjab, Pakistan'
+      location: 'Lahore, Pakistan'
+    },
+    {
+      degree: 'Intermediate in Computer Science (ICS)',
+      institution: 'Government Islamia College (GICCL)',
+      period: '',
+      location: 'Lahore, Pakistan'
+    },
+    {
+      degree: 'Matriculation (Matric) in Computer Science',
+      institution: 'Government Central Model School, Lower Mall',
+      period: '',
+      location: 'Lahore, Pakistan'
     }
   ];
 
   certifications: Certification[] = [
     {
-      title: 'Microsoft Power Platform Fundamentals',
+      title: 'PL-900: Microsoft Power Platform Fundamentals',
       issuer: 'Microsoft',
-      date: 'May 2023'
+      date: ''
+    },
+    {
+      title: 'Use Best Practices to Secure and Govern Microsoft Power Platform Environments',
+      issuer: 'Microsoft Learn',
+      date: 'Jul 2026'
+    },
+    {
+      title: 'Microsoft Learn AI Skills Challenge',
+      issuer: 'Microsoft',
+      date: 'Aug 2023'
+    },
+    {
+      title: 'Microsoft Learn Learning Paths: PCF Components, Dataverse Integration, Power Automate, Model-Driven & Canvas Apps',
+      issuer: 'Microsoft Learn',
+      date: 'Jun 2023'
+    },
+    {
+      title: 'Information Security Fundamentals (Modules 1-3)',
+      issuer: 'Visionet Systems',
+      date: ''
     },
     {
       title: 'Artificial Intelligence & Law',
       issuer: 'Lund University',
-      date: 'Nov 2023'
+      date: ''
     },
     {
       title: 'Agile Management',
       issuer: 'MindLuster',
-      date: 'Mar 2025'
+      date: ''
+    }
+  ];
+
+  leadership: Certification[] = [
+    {
+      title: 'Level 3 Leadership: A Path Towards Transcendence',
+      issuer: 'Microsoft Learn Student Ambassadors (MLSA), UET Lahore',
+      date: ''
     },
     {
-      title: 'Information Security Fundamentals (Modules 1, 2, 3)',
-      issuer: 'Visionet Systems',
-      date: 'Nov 2022'
+      title: 'Git and GitHub Fundamentals (Workshop)',
+      issuer: 'Microsoft Learn Student Ambassadors',
+      date: ''
     }
   ];
 
   publication: Publication = {
-    title: 'A Comprehensive Review of Cyber Threat Modeling and Phishing Resilience in Microsoft 365 Cloud Ecosystem',
-    publisher: 'International Journal of Computer Science and Technology (ijcst.org)',
+    title: 'A Comprehensive Review of Cyber Threat Modeling and Phishing Resilience in the Microsoft 365 Cloud Ecosystem',
+    publisher: 'International Journal of Computer Science & Technology (IJCST), Volume 16, Issue 1',
     link: 'https://www.ijcst.org/Volume16/Issue1/p2_16_1.pdf',
-    description: 'A research publication reviewing the cyber threat landscapes, risk modeling, and operational phishing resilience tactics for organizations deployed on the Microsoft 365 cloud platform.'
+    description: 'A research publication reviewing cyber threat landscapes, risk modeling, and phishing resilience strategies for organizations operating in the Microsoft 365 cloud ecosystem.'
   };
 
   ngAfterViewInit() {

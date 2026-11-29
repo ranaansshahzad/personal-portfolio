@@ -8,8 +8,10 @@ gsap.registerPlugin(ScrollTrigger);
 interface Experience {
   role: string;
   company: string;
+  location: string;
   period: string;
   description: string[];
+  achievement: string;
   tags: string[];
 }
 
@@ -23,59 +25,67 @@ interface Experience {
 export class TimelineComponent implements AfterViewInit {
   experiences: Experience[] = [
     {
-      role: 'Dynamics 365 - CRM Technical Consultant',
+      role: 'Microsoft Dynamics 365 CRM Developer & Power Platform AI Developer',
       company: 'Tech Implement',
+      location: 'Lahore, Pakistan (Onsite)',
       period: 'Mar 2025 - Present',
       description: [
-        'Design and develop custom Dynamics 365 CRM solutions tailored to organizational business processes.',
-        'Customize entities, forms, views, security roles, and business rules within Dataverse.',
-        'Perform data migration and synchronization pipelines between Dynamics 365 CRM and Microsoft SQL Server databases.'
+        'Customized the Dynamics 365 Sales module to client requirements for Speridian Technologies (USA), collaborating with the India-based team.',
+        'Developed and implemented multiple C# plugins, including Pre-Operation plugins, and multiple JavaScript web resources for Dynamics 365 Sales.',
+        'Implemented multiple business process flows and handled solution deployments across 3 environments (DEV, UAT, Production).',
+        'Integrated Intercom with a Dynamics 365 Model-Driven App for Microba (Australia), syncing Intercom email activities to the Contact Timeline.',
+        'Integrated Dynamics 365 with Microsoft Business Central for NZF (UK) using Power Automate and Azure App Registration for secure data exchange.',
+        'Customized Dataverse entities, forms and views and implemented role-based security across Dynamics 365 Sales and Customer Service modules.',
+        'Built Canvas Apps with SharePoint Online and Power Automate cloud flows; delivered Dynamics 365 Customer Insights - Journeys solution demos.'
       ],
-      tags: ['Dynamics 365 CRM', 'Dataverse', 'Power Apps', 'Power Automate', 'SQL Server', 'REST APIs']
+      achievement: 'Delivered Dynamics 365 Sales customizations for Speridian Technologies (USA) end to end, from development to Production deployment.',
+      tags: ['Dynamics 365 Sales', 'C# Plugins', 'JavaScript Web Resources', 'Business Process Flows', 'Dataverse', 'Business Central', 'Intercom', 'ALM']
     },
     {
-      role: 'Dynamics 365 CRM & Microsoft Power Platform Consultant',
-      company: 'AHF Business Solution Ltd',
-      period: 'Oct 2023 - Jan 2026',
+      role: 'Microsoft Power Platform, SharePoint SPFx & AI Copilot Consultant',
+      company: 'AHF Business Solutions Ltd',
+      location: 'Bradford, UK (Remote)',
+      period: 'Mar 2023 - Jan 2026',
       description: [
-        'Designed custom CRM systems and customized Dynamics modules for healthcare client pipelines (AL HUB, AL HRM).',
-        'Implemented custom integrations with third-party systems using Graph API and REST-based services.',
-        'Collaborated with solution architects to deliver scalable low-code apps and automated business approval processes.'
+        'Single-handedly built the 4-system Assisted Lives healthcare suite (AL HUB, AL HRM, Finance, Support & Ticketing), owning all development and ALM.',
+        'Delivered a custom Dynamics 365 Model-Driven app for LION Elastomers (USA) with bi-directional SAP integration via Power Automate.',
+        'Developed multiple JavaScript web resources, plugins, Power Automate flows and approval systems for the LION Elastomers application.',
+        'Customized Dynamics 365 Sales for UnderControl (New Zealand) using plugins, JavaScript web resources, Power Automate and Power BI.',
+        'Developed The Knowledge Portal, a Document Management System built with SharePoint Framework (SPFx) on SharePoint Online document libraries.',
+        'Built an oil well monitoring solution for Tengizchevroil using Power Apps, SQL Server and Power Automate.',
+        'Built Power Apps solutions with Power Automate workflows for 3 clients covering HRMS, expense management and clinical document management.',
+        'Performed SharePoint tenant-to-tenant migrations with Sharegate and, as Junior Team Lead, guided developers and reviewed solutions.'
       ],
-      tags: ['Dynamics 365 CRM', 'Power Apps', 'Power Automate', 'Dataverse', 'SharePoint Online', 'ShareGate']
+      achievement: 'Single-handedly delivered the Assisted Lives suite of 4 integrated systems, handling all development, ALM and Power BI reporting.',
+      tags: ['Dynamics 365', 'Power Apps', 'Power Automate', 'SPFx', 'SAP Integration', 'Dataverse', 'Power BI', 'Sharegate']
     },
     {
-      role: 'Junior Microsoft Power Platform Developer',
-      company: 'SoftShifters Private Limited',
-      period: 'Mar 2023 - Oct 2023',
-      description: [
-        'Built canvas and model-driven applications for event management (Dubai World Trade Center Organizer Portal), Outgoing Request Management, and petty cash expense tracking.',
-        'Developed secure Power Pages portals for exhibitors and organizational departments.',
-        'Automated multi-stage approval processes using Power Automate, SharePoint Online, and Microsoft Teams.'
-      ],
-      tags: ['Power Apps', 'Power Pages', 'Power Automate', 'SharePoint Online', 'SharePoint Document Library']
-    },
-    {
-      role: 'Trainee Microsoft Power Platform Developer',
+      role: 'Microsoft Power Platform Trainee Consultant',
       company: 'Systems Limited',
-      period: 'Sep 2022 - Mar 2023',
+      location: 'Lahore, Pakistan (Onsite)',
+      period: 'Oct 2022 - Mar 2023',
       description: [
-        'Developed workforce capacity planning and resource forecasting solutions for Majid Al Futtaim.',
-        'Built automated approval workflows, notifications, and scheduled alerts in Power Automate.',
-        'Customized model-driven entities, canvas interfaces, and security permissions.'
+        'Developed Power Apps (Canvas and Model-Driven) applications for event management, finance operations and internal workflows.',
+        'Built and supported Power Portal (Power Apps Portals) sites for the Dubai World Trade Centre, serving exhibitors and internal departments.',
+        'Automated approval workflows and business processes using Power Automate integrated with SharePoint Online.',
+        'Integrated Power Apps with SharePoint and Microsoft services for reporting, alerts and data management with role-based access.'
       ],
-      tags: ['Canvas App', 'Model-Driven Apps', 'Power BI', 'Dataverse', 'Power Automate']
+      achievement: 'Contributed to 4 applications in the Dubai World Trade Centre (DWTC) event management suite.',
+      tags: ['Canvas Apps', 'Model-Driven Apps', 'Power Portal', 'Power Automate', 'SharePoint Online']
     },
     {
-      role: 'SharePoint Administrator Developer',
-      company: 'WilCode Development',
+      role: 'SharePoint Administrator / Developer',
+      company: 'WilCode Development / Digital Development',
+      location: 'Lahore, Pakistan (Hybrid)',
       period: 'Feb 2021 - Sep 2022',
       description: [
-        'Managed SharePoint Online environments, ensuring document management system stability, availability, and user access permissions.',
-        'Developed custom SharePoint designer workflows and automated forms to streamline internal operations.',
-        'Supported business units with collaboration platform enhancements and document library migrations.'
+        'Administered SharePoint Online environments, ensuring system stability, performance and availability.',
+        'Implemented SharePoint Online solutions for document management and business process automation.',
+        'Configured document libraries, permissions and role-based access control for secure data management.',
+        'Developed custom workflows to streamline internal processes and supported business teams by resolving technical issues.'
       ],
-      tags: ['SharePoint Online', 'SharePoint Workflows', 'SharePoint Sites', 'Document Library', 'Administration']
+      achievement: 'Improved internal collaboration and document management efficiency through optimized SharePoint solutions.',
+      tags: ['SharePoint Online', 'SharePoint Workflows', 'Document Libraries', 'Permissions', 'Administration']
     }
   ];
 

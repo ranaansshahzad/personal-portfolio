@@ -2,9 +2,9 @@
   <div class="container">
     <!-- Section Header -->
     <div class="section-title-container">
-      <span class="text-gradient-primary" style="font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.5rem; display: block;">Credentials</span>
+      <span class="section-eyebrow">Credentials</span>
       <h2 class="section-title">Education & Credentials</h2>
-      <p class="section-subtitle">Academic foundations, Microsoft certifications, and cloud ecosystem research publications.</p>
+      <p class="section-subtitle">Academic foundations, Microsoft certifications and training, leadership, and cloud ecosystem research publications.</p>
     </div>
 
     <!-- Main Grid -->
@@ -26,7 +26,9 @@
               <h4 class="edu-degree">{{ edu.degree }}</h4>
               <div class="edu-inst">{{ edu.institution }}</div>
               <div class="edu-meta">
-                <span class="edu-period">{{ edu.period }}</span>
+                @if (edu.period) {
+                  <span class="edu-period">{{ edu.period }}</span>
+                }
                 <span class="edu-loc">{{ edu.location }}</span>
               </div>
             </div>
@@ -86,7 +88,35 @@
                   <h4 class="cert-title">{{ cert.title }}</h4>
                   <span class="cert-issuer">{{ cert.issuer }}</span>
                 </div>
-                <span class="cert-date">{{ cert.date }}</span>
+                @if (cert.date) {
+                  <span class="cert-date">{{ cert.date }}</span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Leadership & Additional Learning Subsection -->
+        <div>
+          <h3 class="sub-title">
+            <svg viewBox="0 0 24 24">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            Learning & Leadership
+          </h3>
+
+          <div class="certs-list">
+            @for (item of leadership; track item.title) {
+              <div class="glass-card cert-item">
+                <div class="cert-icon-box">
+                  <svg viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+                <div class="cert-info">
+                  <h4 class="cert-title">{{ item.title }}</h4>
+                  <span class="cert-issuer">{{ item.issuer }}</span>
+                </div>
               </div>
             }
           </div>

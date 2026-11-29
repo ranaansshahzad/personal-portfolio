@@ -26,33 +26,49 @@ export class SkillsComponent implements AfterViewInit {
   
   skillCategories: SkillCategory[] = [
     {
-      title: 'Dynamics 365 & Power Platform',
+      title: 'Platforms & Tools',
       skills: [
-        { name: 'Dynamics 365 CRM (Sales & Customer Service)', level: 95 },
-        { name: 'Power Apps (Canvas & Model-Driven)', level: 95 },
-        { name: 'Microsoft Power Automate', level: 95 },
-        { name: 'Power Pages', level: 90 },
-        { name: 'Dataverse (Entities, Security & Customization)', level: 92 },
-        { name: 'Copilot Integration & AI Builder', level: 88 }
+        { name: 'Dynamics 365 CE (Sales & Customer Service)', level: 95 },
+        { name: 'Power Apps (Model-Driven & Canvas)', level: 95 },
+        { name: 'Power Automate & Cloud Flows', level: 95 },
+        { name: 'Business Process Flows & Business Rules', level: 92 },
+        { name: 'SharePoint Online & Power BI', level: 90 },
+        { name: 'Power Portal (Power Apps Portals)', level: 88 },
+        { name: 'AI Copilot Agents', level: 85 },
+        { name: 'Customer Insights - Journeys', level: 80 }
       ]
     },
     {
-      title: 'Integrations, APIs & Databases',
+      title: 'Development',
       skills: [
-        { name: 'Microsoft SQL Server', level: 88 },
-        { name: 'Graph API & REST Web Services', level: 86 },
+        { name: 'C# / .NET Plugins (incl. Pre-Operation)', level: 90 },
+        { name: 'JavaScript Web Resources', level: 92 },
+        { name: 'Plugin Registration Tool & Visual Studio', level: 90 },
+        { name: 'SPFx (SharePoint Framework)', level: 85 },
         { name: 'Custom Components (PCF)', level: 80 },
-        { name: 'SharePoint Document Library & Sites', level: 92 },
-        { name: 'ShareGate Migration', level: 82 }
+        { name: 'JavaScript, HTML5, CSS3 & Bootstrap', level: 88 }
       ]
     },
     {
-      title: 'Management & Cloud Security',
+      title: 'Data & Integration',
       skills: [
-        { name: 'Project Management & Agile', level: 85 },
-        { name: 'Sales Pipeline Optimization', level: 84 },
-        { name: 'Information Security (Visionet Modules)', level: 90 },
-        { name: 'Cyber Threat Modeling (M365 Cloud)', level: 85 }
+        { name: 'Dataverse', level: 95 },
+        { name: 'REST APIs & Custom Connectors', level: 88 },
+        { name: 'SQL Server', level: 85 },
+        { name: 'Microsoft Business Central Integration', level: 84 },
+        { name: 'SAP Integration', level: 82 },
+        { name: 'Intercom Integration', level: 82 },
+        { name: 'Azure App Registration', level: 85 },
+        { name: 'Sharegate Migration', level: 85 }
+      ]
+    },
+    {
+      title: 'ALM & Collaboration',
+      skills: [
+        { name: 'ALM & Solution Deployment (DEV / UAT / Prod)', level: 92 },
+        { name: 'Security Roles & Role-Based Access', level: 92 },
+        { name: 'Microsoft Teams Collaboration', level: 90 },
+        { name: 'Scrum & Jira', level: 85 }
       ]
     }
   ];

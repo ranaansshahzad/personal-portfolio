@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { HeaderComponent } from './components/header/header.component';
 import { HeroComponent } from './components/hero/hero.component';
 import { AboutComponent } from './components/about/about.component';
@@ -28,5 +28,16 @@ import { EducationCertsComponent } from './components/education-certs/education-
 })
 export class AppComponent {
   title = 'portfolio';
+
+  // Moves the specular highlight on whichever glass surface is under the pointer
+  @HostListener('document:pointermove', ['$event'])
+  onPointerMove(event: PointerEvent) {
+    const target = event.target as HTMLElement | null;
+    const glass = target?.closest?.('.glass-card') as HTMLElement | null;
+    if (!glass) return;
+    const rect = glass.getBoundingClientRect();
+    glass.style.setProperty('--glow-x', `${((event.clientX - rect.left) / rect.width) * 100}%`);
+    glass.style.setProperty('--glow-y', `${((event.clientY - rect.top) / rect.height) * 100}%`);
+  }
 }
 

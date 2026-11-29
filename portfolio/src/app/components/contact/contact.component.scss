@@ -1,263 +1,254 @@
 .contact-section {
   position: relative;
-  padding: 8rem 0;
-  overflow: hidden;
-  background-color: var(--bg-secondary);
+  padding: 7rem 0;
 }
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: 4rem;
-  margin-top: 2rem;
-  
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 2rem;
+
   @media (max-width: 992px) {
     grid-template-columns: 1fr;
-    gap: 3rem;
   }
 }
 
-// Info list column
 .contact-info-col {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .info-lead {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
+  line-height: 1.65;
+  font-weight: 500;
   color: var(--text-primary);
-  line-height: 1.6;
-  font-weight: 550;
 }
 
 .info-cards-list {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 0.85rem;
 }
 
 .info-item-card {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
-  padding: 1.5rem;
-  
-  .info-icon-box {
-    width: 50px;
-    height: 50px;
-    border-radius: 12px;
-    background: rgba(0, 120, 212, 0.1);
-    color: var(--color-primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all var(--transition-normal);
-    
-    svg {
-      width: 22px;
-      height: 22px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-    }
+  gap: 1rem;
+  padding: 1.1rem 1.3rem;
+  border-radius: var(--radius-lg);
+}
+
+.info-icon-box {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: var(--gradient-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 20px -8px var(--color-primary);
+  transition: transform 0.45s var(--ease-spring);
+
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
   }
 
-  &:hover {
-    .info-icon-box {
-      background: var(--gradient-primary);
-      color: #ffffff;
-      transform: scale(1.08);
-      box-shadow: 0 0 15px rgba(0, 120, 212, 0.3);
-    }
+  .info-item-card:hover & {
+    transform: scale(1.08);
   }
 }
 
 .info-details {
   display: flex;
   flex-direction: column;
-  
-  .info-label {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-  
-  .info-value {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin-top: 0.15rem;
-  }
+  min-width: 0;
 }
 
-// Form column
-.contact-form-col {
-  position: relative;
+.info-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
-.contact-form-card {
-  padding: 3rem 2.5rem;
-  
+.info-value {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.contact-form-card,
+.success-card {
+  padding: 2.5rem;
+  border-radius: var(--radius-xl);
+
   @media (max-width: 576px) {
-    padding: 2rem 1.5rem;
+    padding: 1.6rem;
   }
 }
 
-// Form groups & Floating labels
+// Floating-label fields recessed into the glass
 .form-group {
   position: relative;
-  margin-bottom: 1.75rem;
-  width: 100%;
+  margin-bottom: 1.1rem;
 }
 
 .form-input {
   width: 100%;
-  padding: 1.25rem 1rem 0.65rem 1rem;
-  border-radius: 8px;
-  background-color: var(--bg-tertiary);
-  border: 1px solid var(--border-color);
-  color: var(--text-primary);
+  padding: 1.45rem 1.1rem 0.6rem;
+  border-radius: var(--radius-md);
   font-size: 0.95rem;
-  transition: all var(--transition-fast);
-  
-  body.light-theme & {
-    background-color: #f1f5f9;
+  color: var(--text-primary);
+  background: rgba(0, 0, 0, 0.16);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+
+  :host-context(body.light-theme) & {
+    background: rgba(255, 255, 255, 0.5);
+    box-shadow: inset 0 1px 3px rgba(31, 45, 90, 0.12);
   }
 
   &:focus {
     border-color: var(--color-primary);
-    background-color: var(--bg-secondary);
-    box-shadow: 0 0 12px rgba(0, 120, 212, 0.15);
+    box-shadow: 0 0 0 4px var(--accent-soft);
   }
-  
+
   &::placeholder {
-    color: transparent; // hide default placeholder to support floating label
+    color: transparent;
   }
 }
 
 textarea.form-input {
-  min-height: 140px;
+  min-height: 150px;
   resize: vertical;
-  padding-top: 1.5rem;
 }
 
 .form-label {
   position: absolute;
-  left: 1rem;
-  top: 1rem;
-  color: var(--text-muted);
+  top: 1.05rem;
+  left: 1.1rem;
   font-size: 0.95rem;
+  color: var(--text-muted);
   pointer-events: none;
-  transition: all var(--transition-fast);
   transform-origin: left top;
+  transition: transform var(--transition-fast), color var(--transition-fast);
 }
 
-// Float label up on focus or when input has content
 .form-input:focus ~ .form-label,
 .form-input:not(:placeholder-shown) ~ .form-label {
-  transform: translateY(-0.6rem) scale(0.78);
+  transform: translateY(-0.6rem) scale(0.76);
   color: var(--color-primary);
   font-weight: 600;
 }
 
 .error-msg {
-  font-size: 0.78rem;
-  color: #ef4444;
-  margin-top: 0.35rem;
   display: block;
+  margin-top: 0.35rem;
+  padding-left: 0.4rem;
+  font-size: 0.78rem;
+  color: #ff453a;
 }
 
 .submit-btn {
   width: 100%;
-  padding: 1rem 2rem;
-  font-size: 1rem;
-  font-weight: 600;
-  border-radius: 8px;
-  background: var(--gradient-primary);
-  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+  padding: 1rem 2rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
   cursor: pointer;
-  box-shadow: 0 4px 15px rgba(0, 120, 212, 0.35);
-  transition: all var(--transition-normal);
-  
+  background: linear-gradient(180deg, rgba(64, 156, 255, 0.95) 0%, rgba(10, 110, 235, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 8px rgba(0, 0, 0, 0.18), 0 10px 28px -8px rgba(10, 132, 255, 0.7);
+  transition: transform 0.45s var(--ease-spring), opacity var(--transition-fast);
+
   &:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 120, 212, 0.5), var(--shadow-glow);
+    transform: scale(1.02);
   }
-  
+
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
   &:disabled {
-    opacity: 0.6;
+    opacity: 0.5;
     cursor: not-allowed;
   }
 }
 
-// Loading Spinner
 .spinner {
-  width: 20px;
-  height: 20px;
-  border: 3px solid rgba(255, 255, 255, 0.3);
-  border-top-color: #ffffff;
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
   border-radius: 50%;
-  animation: spin 0.8s infinite linear;
+  animation: spin 0.8s linear infinite;
 }
 
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
 
-// Success State Card
 .success-card {
-  text-align: center;
-  padding: 4rem 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: center;
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+
+.success-icon-wrapper {
+  width: 84px;
+  height: 84px;
+  margin-bottom: 1.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
   justify-content: center;
-  
-  .success-icon-wrapper {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    background: rgba(16, 185, 129, 0.1);
-    color: #10b981;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 1.5rem;
-  }
-  
-  .checkmark-svg {
-    width: 48px;
-    height: 48px;
-  }
+  color: var(--color-success);
+  background: rgba(48, 209, 88, 0.12);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-inner);
+}
 
-  .checkmark-path {
-    stroke-dasharray: 100;
-    stroke-dashoffset: 100; // animated by GSAP
-    stroke: currentColor;
-    stroke-width: 3;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
+.checkmark-svg {
+  width: 50px;
+  height: 50px;
+}
 
-  .success-title {
-    font-size: 1.75rem;
-    font-weight: 700;
-    margin-bottom: 0.75rem;
-    color: var(--text-primary);
-  }
+.checkmark-path {
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
 
-  .success-desc {
-    font-size: 1rem;
-    color: var(--text-secondary);
-    max-width: 320px;
-    margin-bottom: 2.5rem;
-    line-height: 1.6;
-  }
+.success-title {
+  margin-bottom: 0.6rem;
+  font-size: 1.7rem;
+}
+
+.success-desc {
+  max-width: 340px;
+  margin-bottom: 2rem;
+  color: var(--text-secondary);
 }

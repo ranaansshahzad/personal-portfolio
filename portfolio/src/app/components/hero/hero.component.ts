@@ -20,10 +20,10 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
   // Typing effect variables
   typedText = signal<string>('');
   private fullTexts = [
-    'Dynamics 365 CRM Consultant',
-    'Power Platform Consultant',
-    'Low-Code Solutions Architect',
-    'Workflow Automator'
+    'Dynamics 365 CE (CRM)',
+    'Microsoft Power Platform',
+    'AI Copilot Agents',
+    'Enterprise Automation'
   ];
   private currentTextIndex = 0;
   private charIndex = 0;
