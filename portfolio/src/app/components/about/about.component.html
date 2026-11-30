@@ -3,23 +3,31 @@
     <!-- Left Column: Biography -->
     <div class="glass-card about-text-content">
       <span class="section-eyebrow about-subtitle-tag">Professional Profile</span>
-      <h2>Driving Enterprise Automation & Digital Transformation</h2>
-      
+      <h2>Turning Business Processes into Scalable Microsoft Solutions</h2>
+
       <p class="lead-para">
-        Dynamics 365 CE (CRM) and Microsoft Power Platform developer with 5+ years of experience in the Microsoft ecosystem, delivering Dynamics 365 Sales, Model-Driven Apps, Canvas Apps, Power Automate, Dataverse, SharePoint Online and SPFx solutions for clients in the USA, UK, UAE, Australia, New Zealand and Singapore.
+        I'm a Dynamics 365 CE (CRM) and Microsoft Power Platform developer with 5+ years of experience designing, building and supporting business applications for clients in the USA, UK, UAE, Australia, New Zealand and Singapore. I own the full project lifecycle, from requirement gathering and solution design through development, testing and deployment from DEV to UAT to Production.
       </p>
 
       <p class="desc-para">
-        Hands-on with C# plugins, JavaScript web resources, business process flows, role-based security and ALM deployments from DEV to UAT to Production. Experienced in integrating Dynamics 365 with SAP, Microsoft Business Central and Intercom through Power Automate and REST APIs, and in Power BI reporting and AI Copilot agents.
+        My core work is customizing Dynamics 365 Sales and Dataverse with C# plugins, JavaScript web resources, business process flows and role-based security, alongside Model-Driven and Canvas Apps, Power Automate and SharePoint Online. Integration is one of my strongest areas: I have connected Dynamics 365 with SAP, Microsoft Business Central and Intercom using Power Automate, REST APIs and Azure App Registration.
       </p>
 
-      <div class="expertise-pill-group">
-        <span class="exp-pill">Dynamics 365 Sales</span>
-        <span class="exp-pill">C# Plugins</span>
-        <span class="exp-pill">JavaScript Web Resources</span>
-        <span class="exp-pill">AI Copilot Agents</span>
-        <span class="exp-pill">SAP &amp; Business Central Integration</span>
-        <span class="exp-pill">ALM (DEV / UAT / Prod)</span>
+      <p class="desc-para">
+        I'm comfortable owning a complete solution, having single-handedly delivered a four-system healthcare suite with its ALM and Power BI reporting, and as a Junior Team Lead I guide developers and review their work. I work directly with stakeholders to turn requirements into user-friendly, performance-optimized applications, and I'm currently expanding into AI, Copilot and intelligent automation.
+      </p>
+
+      <div class="expertise-groups">
+        @for (group of expertiseGroups; track group.label) {
+          <div class="expertise-group">
+            <span class="expertise-label">{{ group.label }}</span>
+            <div class="expertise-pill-group">
+              @for (skill of group.skills; track skill) {
+                <span class="exp-pill">{{ skill }}</span>
+              }
+            </div>
+          </div>
+        }
       </div>
     </div>
 

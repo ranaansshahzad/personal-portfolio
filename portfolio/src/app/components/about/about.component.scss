@@ -48,7 +48,27 @@
   font-size: 1rem;
   line-height: 1.75;
   color: var(--text-secondary);
-  margin-bottom: 1.75rem;
+  margin-bottom: 1rem;
+
+  &:last-of-type {
+    margin-bottom: 1.75rem;
+  }
+}
+
+.expertise-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.expertise-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
 }
 
 .expertise-pill-group {
@@ -78,6 +98,14 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.25rem;
+  // Keep tiles at their natural height and pinned beside the longer bio
+  align-self: start;
+  position: sticky;
+  top: 100px;
+
+  @media (max-width: 992px) {
+    position: static;
+  }
 
   @media (max-width: 400px) {
     grid-template-columns: 1fr;

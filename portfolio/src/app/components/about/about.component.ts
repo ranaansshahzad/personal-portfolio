@@ -22,6 +22,25 @@ export class AboutComponent implements AfterViewInit {
   certificationsCount = signal<number>(0);
   clientsCount = signal<number>(0);
 
+  readonly expertiseGroups: { label: string; skills: string[] }[] = [
+    {
+      label: 'Dynamics 365 & Dataverse',
+      skills: ['Dynamics 365 Sales', 'Dataverse', 'C# Plugins', 'JavaScript Web Resources']
+    },
+    {
+      label: 'Power Platform',
+      skills: ['Power Apps', 'Model-Driven Apps', 'Canvas Apps', 'Power Automate', 'SharePoint Online', 'AI Copilot Agents']
+    },
+    {
+      label: 'Azure & Integration',
+      skills: ['Azure App Registration', 'Azure Active Directory (Azure AD)', 'SAP & Business Central Integration', 'Intercom Integration']
+    },
+    {
+      label: 'Delivery & DevOps',
+      skills: ['Application Lifecycle Management (ALM)', 'CI/CD Pipelines', 'DEV / UAT / Prod Deployments']
+    }
+  ];
+
   ngAfterViewInit() {
     this.initScrollAnimations();
   }
